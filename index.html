@@ -363,12 +363,12 @@
       <section>
         <h3>Using the {{HTMLMediaElement}} for playback</h3>
         <p>
-          The {{HTMLMediaElement}} does not make decoding results available to the caller so any NGA processing would have to happen through the decoder.
+          The {{HTMLMediaElement}} does not make decoding results available to the caller so any NGA processing has to be implemented in the user agent respectively the audio subsystem.
         </p>
         <p>
-          To control or trigger NGA processing, the {{HTMLMediaElement/audioTracks}} interface might be useful. For ISOBMFF media, [[INBANDTRACKS]] suggests that audioTracks map to separate ISOBMFF tracks. Conceivably, preselections or even individual audio objects could also be mapped to tracks. Preselections could be selected by setting the {{AudioTrack//enabled}} flag.
+          The {{HTMLMediaElement/audioTracks}} interface lets an application access audio tracks and enable or disable them using the {{AudioTrack//enabled}} flag. Beyond this, it does not provide controls for NGA processing. However, for ISOBMFF media, [[INBANDTRACKS]] suggests that audioTracks map to separate ISOBMFF tracks and it may be possible to map preselections or individual audio objects to tracks as well.
         </p>
-        <p>This re-interpretation raises some issues:</p>
+        <p>However, this re-interpretation raises some issues:</p>
         <ul>
           <li>Some disambiguation is needed whether a given AudioTrack represents a track as per [[INBANDTRACKS]], a preselection or even a single audio object.</li>
           <li>If a given preselection consists of only one audio components, then there is potential for duplication of experiences if both the component and the preselection show up as separate {{HTMLMediaElement/audioTracks}}s.</li>
