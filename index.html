@@ -348,9 +348,9 @@
         </p>
       </section>
       <section>
-        <h3>Non-blocking Hardware Access</h3>
+        <h3>Non-blocking API Access</h3>
         <p>
-          The API MUST NOT block on hardware/codec access. The personalization features often require setting parameters on either the decoder or the rendering pipeline, which may run in different threads or on different hardware. Calls to set or get personalization features SHOULD return immediately, likely with a promise.
+          The API MUST NOT block on codec access. The personalization features often require setting parameters on either the decoder or the rendering pipeline, which may run in different threads or on different hardware. Calls to set or get personalization features SHOULD return immediately, likely with a promise.
         </p>
       </section>
     </section>
